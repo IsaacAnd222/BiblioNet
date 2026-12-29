@@ -1,0 +1,640 @@
+:root {
+    --fondo: #0c0e12;
+    --tarjeta: #15191f;
+    --borde: #303740;
+    --acento: #9fd5d1;
+    --texto: #e4e4e7;
+    --secundario: #a1a1aa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* Encabezado */
+
+header {
+    padding: 30px 7%;
+    border-bottom: 1px solid var(--borde);
+}
+
+header h1 {
+    color: var(--acento);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+
+/* Contenido principal */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 7%;
+}
+
+
+/* Buscador y categorías */
+
+.busqueda {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input,
+select {
+    background: var(--tarjeta);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+}
+
+input:focus,
+select:focus {
+    outline: 1px solid var(--acento);
+}
+
+
+/* Catálogo */
+
+#catalogo {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+
+/* Tarjetas de los libros */
+
+.libro {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    transition: transform 0.2s,
+                border-color 0.2s;
+}
+
+.libro:hover {
+    transform: translateY(-4px);
+    border-color: var(--acento);
+}
+
+
+/* Portadas */
+
+.portada {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: #202930;
+    border-radius: 8px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 55px;
+}
+
+.libro h2 {
+    font-size: 17px;
+}
+
+.autor {
+    color: var(--secundario);
+    font-size: 13px;
+}
+
+.categoria {
+    color: var(--acento);
+    font-size: 12px;
+}
+
+
+/* Botones */
+
+.acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.acciones a {
+    padding: 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+}
+
+.leer {
+    flex: 1;
+    background: var(--acento);
+    color: #102723;
+}
+
+.descargar {
+    border: 1px solid var(--borde);
+    color: var(--acento);
+}
+
+.acciones a:hover {
+    opacity: 0.8;
+}
+
+
+/* Adaptación para teléfonos */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px;
+    }
+
+    .busqueda {
+        flex-direction: column;
+    }
+
+    #catalogo {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .libro {
+        padding: 10px;
+    }
+
+    .libro h2 {
+        font-size: 14px;
+    }
+
+    .acciones {
+        flex-wrap: wrap;
+    }
+}
+
+/* =================================
+   ENCABEZADO Y BOTÓN AÑADIR LIBRO
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#btnAgregarLibro,
+#btnGuardarLibro {
+
+    background: var(--acento);
+    color: #102723;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        opacity 0.2s;
+
+}
+
+#btnAgregarLibro:hover,
+#btnGuardarLibro:not(:disabled):hover {
+    background: #b9e5e2;
+}
+
+#btnGuardarLibro:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =================================
+   VENTANA PARA AÑADIR LIBROS
+================================= */
+
+#ventanaLibro {
+
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+
+    width: min(92%, 480px);
+    max-height: 90dvh;
+
+    padding: 26px;
+
+    background: var(--tarjeta);
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 15px 60px #0008;
+
+}
+
+#ventanaLibro::backdrop {
+
+    background: rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(4px);
+
+}
+
+#ventanaLibro h2 {
+
+    color: var(--acento);
+
+    font-size: 23px;
+    margin-bottom: 25px;
+
+}
+
+
+/* =================================
+   CAMPOS DEL FORMULARIO
+================================= */
+
+#formLibro {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+#formLibro label {
+
+    color: var(--texto);
+    font-size: 14px;
+
+}
+
+#formLibro input {
+
+    flex: none;
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--fondo);
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    padding: 12px;
+    margin-bottom: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+}
+
+#formLibro input:focus {
+
+    outline: 1px solid var(--acento);
+
+}
+
+#formLibro input::file-selector-button {
+
+    background: #283b3a;
+    color: var(--acento);
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 8px 12px;
+    margin-right: 10px;
+
+    cursor: pointer;
+
+}
+
+.aviso-portada {
+
+    font-size: 13px;
+    color: var(--acento);
+
+    line-height: 1.5;
+
+}
+
+
+/* =================================
+   BOTONES DEL FORMULARIO
+================================= */
+
+.acciones-formulario {
+
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+    margin-top: 16px;
+
+}
+
+#btnCancelar {
+
+    background: transparent;
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+#btnCancelar:hover {
+
+    background: #252b31;
+
+}
+
+
+/* =================================
+   ADAPTACIÓN A TELÉFONOS
+================================= */
+
+@media (max-width: 600px) {
+
+    #btnAgregarLibro {
+        width: 100%;
+    }
+
+    #ventanaLibro {
+        padding: 20px;
+    }
+
+    .acciones-formulario button {
+        flex: 1;
+    }
+
+    #formLibro input {
+        font-size: 16px;
+    }
+
+}
+
+#mensajeLibro {
+
+    color: var(--acento);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+}
+
+#mensajeLibro:empty {
+
+    display: none;
+
+}
+
+/* =================================
+   ADMINISTRACIÓN DE LIBROS
+================================= */
+
+.acciones-admin {
+
+    display: flex;
+    gap: 8px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--borde);
+
+}
+
+.acciones-admin button {
+
+    flex: 1;
+
+    background: transparent;
+    color: var(--secundario);
+
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+
+    padding: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+
+}
+
+.acciones-admin .editar:hover {
+
+    background: #283b3a;
+    color: var(--acento);
+    border-color: var(--acento);
+}
+
+/* =================================
+   BOTÓN ELIMINAR LIBRO
+================================= */
+
+.acciones-admin .eliminar {
+
+    color: #e58b8b;
+
+}
+
+.acciones-admin .eliminar:hover {
+
+    background: rgba(220, 75, 75, 0.12);
+
+    color: #ffaaaa;
+
+    border-color: #b85c5c;
+
+}
+
+.acciones-admin button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+/* =================================
+   ACCESO ADMINISTRATIVO
+================================= */
+
+.acciones-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#btnAdmin,
+#btnCerrarAdmin {
+
+    background: transparent;
+    color: var(--acento);
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+#btnAdmin:hover,
+#btnCerrarAdmin:hover {
+    border-color: var(--acento);
+    background: #202930;
+}
+
+#btnAgregarLibro[hidden] {
+    display: none;
+}
+
+
+/* VENTANA DE ADMINISTRACIÓN */
+
+#ventanaAdmin {
+
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(92%, 400px);
+
+    padding: 26px;
+
+    background: var(--tarjeta);
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+    box-shadow: 0 15px 60px #0008;
+
+}
+
+#ventanaAdmin::backdrop {
+    background: #000b;
+    backdrop-filter: blur(4px);
+}
+
+#ventanaAdmin h2 {
+    color: var(--acento);
+    margin-bottom: 25px;
+}
+
+#formAdmin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formAdmin input {
+    width: 100%;
+    font-size: 16px;
+}
+
+#btnIngresarAdmin {
+
+    background: var(--acento);
+    color: #102723;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+
+    font-family: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+#mensajeAdmin {
+    color: #e58b8b;
+    font-size: 13px;
+}
+
+#mensajeAdmin:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .acciones-encabezado {
+        width: 100%;
+    }
+
+    #btnAdmin {
+        width: 100%;
+    }
+
+}

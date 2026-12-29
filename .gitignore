@@ -1,0 +1,26 @@
+# Biblioteca personal
+/recursos/
+/portadas/
+
+# Documentos PDF
+*.pdf
+
+# Base de datos
+*.db
+*.db-*
+
+# Credenciales
+.admin_hash
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archivos de respaldo
+*.bak
+
+# Configuración local
+.vscode/
